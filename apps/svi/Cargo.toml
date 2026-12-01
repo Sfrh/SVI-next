@@ -1,0 +1,39 @@
+[package]
+name = "svi"
+description = "Command-line front end: inspect, census, convert, run."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+svi-core.workspace = true
+svi-pe.workspace = true
+svi-loader.workspace = true
+svi-hle.workspace = true
+svi-shader = { workspace = true, features = ["host"] }
+svi-game.workspace = true
+anyhow.workspace = true
+blake3.workspace = true
+memchr.workspace = true
+clap.workspace = true
+walkdir.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[features]
+# Debug-level logs and the debugging switches (frame capture, stack dumps,
+# the host debug layer, scripted keys). Off in a plain release build.
+diagnostics = [
+    "svi-core/diagnostics",
+    "svi-hle/diagnostics",
+    "svi-loader/diagnostics",
+    "svi-shader/diagnostics",
+]
+mimalloc = ["svi-hle/mimalloc"]
+
+[lints]
+workspace = true

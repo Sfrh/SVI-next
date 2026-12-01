@@ -1,0 +1,30 @@
+# Copy to `svi.toml` (git-ignored) and point it at YOUR files.
+# Every path must be OUTSIDE the repository; the tools refuse otherwise.
+# Environment variables (shown below) take precedence over this file.
+# SVI_CONFIG selects a different config file.
+
+[paths]
+# Your own dump of the title.     env: SVI_GAME_DIR
+game_dir = 'D:\svi-data\game'
+
+# PC FSR upscaler and DLSS fallback.   env: SVI_FIDELITYFX_DIR
+# fidelityfx_dir = 'D:\svi-data\fidelityfx-2.4.0\signedbin'
+
+# PC FidelityFX frame generation. Defaults to fidelityfx_dir.
+# env: SVI_FFX_FG_DIR
+# ffx_fg_dir = 'D:\svi-data\fidelityfx-2.4.0\signedbin'
+
+# NVIDIA's nvngx_dlss.dll for -Dlss4K (optional: the driver's copy
+# otherwise).   env: SVI_DLSS_DIR
+# dlss_dir = 'D:\svi-data\dlss-310.9.16'
+
+# Derived data. Default: %LOCALAPPDATA%\svi\cache.   env: SVI_CACHE_DIR
+# cache_dir = 'D:\svi-data\cache'
+
+# What titles save (persistent local storage), kept apart from the cache.
+# Default: %LOCALAPPDATA%\svi\data.   env: SVI_DATA_DIR
+# data_dir = 'D:\svi-data\data'
+
+# Other Xbox Series titles used to test platform-level code.
+# env: SVI_TEST_TITLES (separated by ';')
+test_titles = []
